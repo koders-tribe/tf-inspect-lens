@@ -67,6 +67,7 @@ module "network" {
   tags                 = local.common_tags
 
   public_app_ingress_cidrs = var.enable_public_http && var.enable_compute ? ["0.0.0.0/0"] : []
+  public_web_ingress_cidrs = var.enable_public_web && var.enable_compute ? ["0.0.0.0/0"] : []
 }
 
 module "rds" {

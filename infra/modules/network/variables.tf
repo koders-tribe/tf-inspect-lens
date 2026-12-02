@@ -39,6 +39,12 @@ variable "public_app_ingress_cidrs" {
   default     = []
 }
 
+variable "public_web_ingress_cidrs" {
+  description = "CIDRs allowed to reach ports 80 and 443 on the app instance directly, for a reverse proxy such as Caddy when there is no ALB."
+  type        = list(string)
+  default     = []
+}
+
 variable "tags" {
   type    = map(string)
   default = {}
