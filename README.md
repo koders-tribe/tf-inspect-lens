@@ -83,6 +83,7 @@ See [docs/DEVOPS.md](docs/DEVOPS.md) for the full handoff to `inspect-lens-be`.
 | `enable_alb` | false | ALB + `/health` target group |
 | `enable_eip` | false | Elastic IP on the app instance |
 | `enable_public_http` | false | App port open to the internet over plain HTTP, no ALB (practice only) |
+| `enable_public_web` | false | Ports 80/443 open to the internet, no ALB (practice only, for a reverse proxy; close 8001 once this is in place) |
 | `allow_destroy` | false | Lets destroy remove non-empty S3/ECR; RDS without final snapshot or deletion protection |
 | `create_app_iam_user` | true | App IAM user + group for static keys. `false` (free-plan accounts): only the scoped policy, attached to the EC2 role |
 

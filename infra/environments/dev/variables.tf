@@ -248,6 +248,12 @@ variable "enable_public_http" {
   default     = false
 }
 
+variable "enable_public_web" {
+  description = "Practice only: open ports 80/443 to 0.0.0.0/0 for a reverse proxy (e.g. Caddy) when there is no ALB."
+  type        = bool
+  default     = false
+}
+
 ###############################################################################
 # GitHub / ECR
 ###############################################################################

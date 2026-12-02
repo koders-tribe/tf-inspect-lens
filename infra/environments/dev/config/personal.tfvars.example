@@ -77,6 +77,9 @@ ec2_uploads_volume_gb = 20
 enable_public_http = true
 enable_eip         = true
 
+# Reverse proxy (e.g. Caddy) in front of the app, no ALB: opens 80/443 directly.
+# enable_public_web = true
+
 db_instance_class = "db.t4g.micro" # single-AZ (rds multi_az defaults to false)
 
 # Free-plan accounts reject the default 7 days (FreeTierRestrictionError:

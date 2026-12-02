@@ -180,6 +180,30 @@ resource "aws_security_group" "app" {
     }
   }
 
+  dynamic "ingress" {
+    for_each = length(var.public_web_ingress_cidrs) > 0 ? [1] : []
+
+    content {
+      description = "HTTP direct, no ALB (reverse proxy)"
+      from_port   = 80
+      to_port     = 80
+      protocol    = "tcp"
+      cidr_blocks = var.public_web_ingress_cidrs
+    }
+  }
+
+  dynamic "ingress" {
+    for_each = length(var.public_web_ingress_cidrs) > 0 ? [1] : []
+
+    content {
+      description = "HTTPS direct, no ALB (reverse proxy)"
+      from_port   = 443
+      to_port     = 443
+      protocol    = "tcp"
+      cidr_blocks = var.public_web_ingress_cidrs
+    }
+  }
+
   egress {
     from_port   = 0
     to_port     = 0
